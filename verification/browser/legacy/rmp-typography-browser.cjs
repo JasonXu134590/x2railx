@@ -1,0 +1,21 @@
+module.exports=async({assert,evaluate,click,frame,pause,send,enableDeveloper,errors})=>{
+ await enableDeveloper();
+ const source={graph:{nodes:[{key:'stn_a',attributes:{x:200,y:200,type:'jr-east-basic','jr-east-basic':{names:['縦書駅','Vertical Station'],textVertical:true,nameOffsetY:'top',nameOffsetX:'middle',lines:[-1,0,1],rotate:90}}},{key:'stn_b',attributes:{x:202,y:200,type:'jr-east-imp','jr-east-imp':{names:['主要駅','Major'],textVertical:false,mostImportant:true,minLength:50}}}],edges:[]}};
+ await evaluate(`(()=>{const d=new DataTransfer();d.items.add(new File([${JSON.stringify(JSON.stringify(source))}],'arbitrary-name.json'));const e=document.querySelector('#fileInput');e.files=d.files;e.dispatchEvent(new Event('change',{bubbles:true}));})()`);await pause(300);await frame();
+ const select=async i=>{await click('[data-category=stations]');await click(`#elementList [data-index="${i}"]`);};
+ const read=()=>evaluate('JSON.parse(document.querySelector("#rawEditor").value)');
+ await select(0);const original=await read();assert.equal(original.labelLayout.secondary.rotation,270);
+ const field='[data-native-path="/labelLayout/secondary/size"]';
+ assert.ok(await evaluate(`!!document.querySelector(${JSON.stringify(field)})`),'independent layout is editable');
+ await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(field)});e.value='7';e.dispatchEvent(new Event('change',{bubbles:true}));})()`);await frame();assert.equal((await read()).labelLayout.secondary.size,7);
+ await click('#undoButton');assert.deepEqual(await read(),original);await click('#redoButton');assert.equal((await read()).labelLayout.secondary.size,7);
+ await select(1);await evaluate('(()=>{const e=document.querySelector("[data-native-path=\\"/name\\"]");e.value="可改站名";e.dispatchEvent(new Event("change",{bubbles:true}));})()');await frame();assert.equal((await read()).name,'可改站名');
+ await evaluate('window.typographyPaint=[];const f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){typographyPaint.push({text,font:this.font,matrix:Array.from([this.getTransform().a,this.getTransform().b,this.getTransform().c,this.getTransform().d])});return f.call(this,text,...args)}');
+ await click('#fitButton');await frame();assert.ok(await evaluate('typographyPaint.some(p=>p.text==="可改站名")'),'renaming paints native text, not a baked image');
+ await evaluate('HTMLAnchorElement.prototype.click=function(){window.typographyDownload=fetch(this.href).then(r=>r.blob())}');
+ await click('#exportRailxButton');await pause(250);await evaluate('typographyDownload.then(b=>{const d=new DataTransfer();d.items.add(new File([b],"reopen.railx"));const e=document.querySelector("#fileInput");e.files=d.files;e.dispatchEvent(new Event("change",{bubbles:true}));})');await pause(250);await frame();await select(0);assert.equal((await read()).labelLayout.secondary.size,7);
+ await send('Emulation.setDeviceMetricsOverride',{width:320,height:740,deviceScaleFactor:1,mobile:true});await click('[data-inspector-tab=appearance]');
+ const checkbox='[data-native-path="/labelLayout/main/vertical"]';await evaluate(`document.querySelector(${JSON.stringify(checkbox)}).scrollIntoView({block:'center'})`);await frame();
+ const p=await evaluate(`(()=>{const r=document.querySelector(${JSON.stringify(checkbox)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await frame();assert.equal((await read()).labelLayout.main.vertical,false);
+ assert.deepEqual(errors,[]);console.log('RMP typography passed: independent editable layout, native rename, undo/redo, RAILX reopen and 320px touch.');
+};

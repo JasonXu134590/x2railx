@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: GPL-3.0-only; layout follows the Railability homepage. */
+@import url('./theme.css?v=__BUILD_VERSION__');
+
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,a,summary{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible,.upload:focus-within{outline:3px solid var(--primary);outline-offset:4px}[hidden]{display:none!important}.page{display:flex;flex-direction:column;min-height:100svh;max-width:1280px;margin:auto;padding:env(safe-area-inset-top) max(48px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(48px,env(safe-area-inset-left))}.skip-link{position:fixed;top:-100px;left:16px;padding:12px;background:var(--surface);z-index:2}.skip-link:focus{top:12px}header{min-height:112px;display:flex;align-items:center}.wordmark{display:flex;align-items:center;gap:12px;min-height:44px;font-size:22px;font-weight:700;letter-spacing:-.7px}main{flex:1;display:grid;align-items:center;padding:48px 0 100px}.hero{display:grid;grid-template-columns:1fr minmax(300px,420px);gap:64px;align-items:center}h1{font-size:clamp(36px,4.5vw,60px);letter-spacing:-2px;margin:0}.intro{font-size:17px;line-height:1.8;margin:24px 0 16px}.privacy{font-size:13px;color:var(--muted);line-height:1.7}.converter{min-width:0;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}.converter.dragover{outline:3px solid var(--primary)}.upload{position:relative;display:flex;align-items:center;flex-direction:column;gap:14px;padding:28px 12px;border:1px dashed var(--line);border-radius:12px;cursor:pointer;text-align:center;min-height:160px;overflow:hidden}.upload svg{width:40px;height:40px;fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.upload span{font-size:16px;font-weight:600}.upload small{color:var(--muted);font-size:12px;line-height:1.6}.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.file-name{font-size:13px;overflow-wrap:anywhere;margin:20px 0 8px}#status{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:0}#error{color:var(--error);font-size:13px;line-height:1.7;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.actions:has(>[hidden]):not(:has(>:not([hidden]))){display:none}.primary,button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:10px 18px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.primary{background:var(--primary);border-color:var(--primary);color:var(--surface);flex:1}.primary:hover{background:var(--primary-hover)}details{margin-top:20px;border-top:1px solid var(--line);padding-top:8px}summary{min-height:44px;padding:12px 0;cursor:pointer;font-size:13px}ul{padding-left:20px;max-height:240px;overflow:auto;margin:0;font-size:13px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}footer{padding:12px 0 24px;color:var(--muted);font-size:12px;line-height:1.7}footer nav{display:flex;gap:4px 20px;flex-wrap:wrap}footer a{display:inline-flex;align-items:center;min-height:44px}footer a:hover{text-decoration:underline;color:var(--primary)}
+@media(max-width:760px){.page{padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}header{min-height:88px}.hero{grid-template-columns:1fr;gap:24px}.hero-copy{text-align:center}h1{font-size:clamp(32px,9vw,48px);letter-spacing:-1px}.intro{font-size:14px;margin:18px 0 12px}.converter{padding:20px}main{padding:24px 0 48px}.upload{padding:20px 8px}footer nav{gap:0 16px}}
+@media(max-height:500px){header{min-height:72px}main{padding:16px 0 32px}}
+#transitMode{min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}#transitMode:focus-visible{outline:3px solid var(--primary);outline-offset:3px}.converter p:has(#simplifyPaths) label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#simplifyPaths{width:18px;height:18px;accent-color:var(--primary)}
+
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { min-height: 64px; gap: 14px; border-bottom: 1px solid var(--line); }
+.wordmark { font-size: 16px; }
+.github-link { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-start: auto; color: var(--muted); border-radius: 8px; }
+.github-link:hover { color: var(--ink); background: var(--surface); }
+.section-name { padding-inline-start: 14px; border-inline-start: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+h1 { background: var(--hero-gradient); background-clip: text; color: transparent; }
+.converter { border-color: transparent; border-radius: 16px; }
+.upload { background: var(--paper); }
+.primary { border-radius: 24px; color: #fff; font-weight: 600; }
+footer { border-top: 1px solid var(--line); }
+.embedded .page { max-width: 640px; min-height: 0; padding: 16px; }
+.embedded header, .embedded .hero-copy, .embedded .skip-link { display: none; }
+.embedded main { display: block; padding: 0; }
+.embedded .hero { display: block; }
+.embedded footer { margin-top: 16px; }
+
+
+#cslSettings { min-inline-size: 0; margin: 16px 0 0; padding: 0 14px 10px; border: 1px solid var(--line); border-radius: 12px; }
+#cslSettings legend { padding: 0 6px; font-size: 14px; font-weight: 600; }
+#cslSettings p { margin: 6px 0; }
+#cslSettings p:first-of-type { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.text-button { background: transparent; border-color: transparent; color: var(--muted); padding-inline: 0; }
+.text-button:hover { color: var(--primary); }
+#licenseDialog { width: min(680px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow: hidden; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+#licenseDialog[open] { display: flex; flex-direction: column; }
+#licenseDialog::backdrop { background: #15162680; }
+.license-heading { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--paper); padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--line); }
+.license-heading h2 { margin: 0; font-size: 18px; }
+.license-close { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 25px; line-height: 1; }
+.license-close:hover, .license-close:active { color: var(--ink); background: var(--surface); }
+.license-close:focus-visible, .license-body:focus-visible { outline-offset: -4px; }
+.license-body { min-height: 0; padding: 4px 20px 20px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
+@media (forced-colors: active) { .license-body { scrollbar-color: auto; } }
+.license-body h3 { font-size: 15px; }
+.license-body ul { max-height: none; line-height: 1.8; }
+.license-body a { color: var(--primary); text-decoration: underline; }
+.license-body details { margin-top: 12px; }
+.license-body pre { margin: 0; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 8px; background: var(--surface); font-size: 12px; line-height: 1.6; }
+
+#status { display: flex; align-items: center; gap: 8px; }
+.spinner, .license-body details[data-state=loading] pre::before {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: x2-spin .8s linear infinite;
+}
+.license-body details[data-state=loading] pre::before { content: ""; margin-inline-end: 8px; vertical-align: middle; }
+@keyframes x2-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .license-body details[data-state=loading] pre::before { animation-duration: 2s; }
+}

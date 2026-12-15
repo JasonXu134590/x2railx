@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa"><meta name="description" content="在浏览器本地将 RMP JSON、AARC JSON 或 CSL 地图转换为可编辑的 RAILX 文件。">
+<title>x2railx</title>
+<link rel="stylesheet" href="./style.css?v=__BUILD_VERSION__">
+</head>
+<body>
+<a class="skip-link" href="#main">跳至转换工具</a>
+<div class="page">
+<header><a class="wordmark" href="/">Railability</a><span class="section-name">x2railx</span>
+<a class="github-link" href="https://github.com/JasonXu134590/x2railx" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 x2railx 源码" title="GitHub">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 1.75a10.25 10.25 0 0 0-3.24 19.98c.51.1.7-.22.7-.49v-1.91c-2.85.62-3.45-1.21-3.45-1.21-.47-1.18-1.14-1.49-1.14-1.49-.93-.64.07-.63.07-.63 1.03.07 1.57 1.05 1.57 1.05.91 1.56 2.4 1.11 2.98.85.09-.66.36-1.11.65-1.36-2.28-.26-4.67-1.14-4.67-5.07 0-1.12.4-2.03 1.05-2.75-.1-.26-.45-1.3.1-2.71 0 0 .86-.27 2.82 1.05a9.8 9.8 0 0 1 5.12 0c1.96-1.32 2.82-1.05 2.82-1.05.55 1.41.2 2.45.1 2.71.65.72 1.05 1.63 1.05 2.75 0 3.94-2.4 4.81-4.69 5.06.37.32.7.94.7 1.89v2.82c0 .27.18.59.7.49A10.25 10.25 0 0 0 12 1.75Z"/></svg>
+</a></header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><h1 id="title">将线路地图转换为 RAILX</h1><p class="intro">选择 RMP JSON、AARC JSON 或 CSL 地图，生成可编辑的 RAILX 文件。</p><p class="privacy">文件仅在浏览器本地处理，不会上传。</p></div>
+<div class="converter" id="dropZone">
+<label class="upload" for="fileInput"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V8m-8 8 8-8 8 8M10 30v10h28V30"/></svg><span>选择地图文件</span><small>.json · .txt · .cslmap · .cslmap.gz · 最大 128 MiB</small><input id="fileInput" type="file" accept=".json,.txt,.cslmap,.gz,application/json,application/gzip,application/xml" aria-label="选择地图文件"></label>
+<p id="fileName" class="file-name" hidden></p>
+<fieldset id="cslSettings" hidden><legend>CSL 地图设置</legend>
+<p><label for="transitMode">CSL 线路类型 </label><select id="transitMode"><option value="both">火车和地铁</option><option value="train">仅火车</option><option value="metro">仅地铁</option></select></p>
+<p><label><input id="simplifyPaths" type="checkbox" checked> 简化路径</label></p>
+<p class="privacy">简化路径会局部规整线路并使用圆角。关闭后保留实际轨道采样点。</p>
+</fieldset>
+<p id="status" role="status" aria-live="polite"><span id="conversionSpinner" class="spinner" aria-hidden="true" hidden></span><span id="statusText">尚未选择文件</span></p>
+<p id="error" role="alert" hidden></p>
+<div class="actions"><button id="openInEditor" type="button" class="primary" hidden>在编辑器中打开</button><a id="download" class="primary" hidden>下载 RAILX</a><button id="cancel" type="button" hidden>取消转换</button></div>
+<details id="notes" hidden><summary>转换说明 <span id="noteCount"></span></summary><ul id="noteList"></ul></details>
+</div>
+</section>
+</main>
+<footer><button id="openLicenses" class="text-button" type="button" aria-haspopup="dialog">许可证与署名</button></footer>
+</div>
+<dialog id="licenseDialog" aria-labelledby="licenseTitle">
+<div class="license-heading">
+<h2 id="licenseTitle">许可证与署名</h2>
+<button id="closeLicenses" class="license-close" type="button" aria-label="关闭" title="关闭" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="license-body" tabindex="0" role="region" aria-label="许可正文">
+<p>© x2railx 贡献者。AARC 导入模块及 x2railx-aarcs-vm 采用 AGPL-3.0-only，其余本体代码采用 GPL-3.0-only。软件按许可条款提供，无担保。</p>
+<p><a href="./x2railx-source.tar.gz" download>下载此构建的对应源码</a> · <a href="./THIRD_PARTY.md">第三方声明</a></p>
+<h3>代码来源与运行时</h3>
+<ul>
+<li><a href="https://github.com/railmapgen/rmp" target="_blank" rel="noopener noreferrer">Rail Map Painter</a> · 车站、线路样式和标识的转换参考，GPL-3.0-only。</li>
+<li><a href="https://gitee.com/au114514/aarc" target="_blank" rel="noopener noreferrer">AARC</a> · 最初参阅的旧版采用 Apache-2.0，新版上游采用 AGPL-3.0。上游版权归 AARC 团队及贡献者。</li>
+<li>x2railx-aarcs-vm · 独立实现的 AARC 车站样式协议执行器（AGPL-3.0-only），运行时包含 QuickJS、quickjs-emscripten 与 Acorn（MIT 许可）。</li>
+<li>Railability 样式商店 · Web 端转换 RMP 时按需从 <code>https://railab.cc/store/packages/</code> 加载对应城市样式包，各交通系统图形标识归相应权利人所有。</li>
+</ul>
+<details data-notice="LICENSE"><summary>GNU GPL v3 许可证全文</summary><pre></pre></details>
+<details data-notice="LICENSE-AGPL-3.0"><summary>GNU AGPL v3 许可证全文</summary><pre></pre></details>
+<details data-notice="LICENSE-APACHE-2.0"><summary>Apache 2.0 许可证全文</summary><pre></pre></details>
+<details data-notice="THIRD_PARTY_LICENSES.txt"><summary>依赖许可证与版权声明</summary><pre></pre></details>
+</div>
+</dialog>
+<script type="module" src="./app.js?v=__BUILD_VERSION__"></script>
+</body></html>

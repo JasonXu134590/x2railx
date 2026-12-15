@@ -1,0 +1,317 @@
+{
+  "bjsubway-basic": {
+    "name": "北京地铁普通站",
+    "grid": {
+      "size": 9, "side": 4, "middle_side": 5, "top_step": 7.2, "bottom_step": 10,
+      "top_gap": [2, 3], "bottom_gap": [2.5, 3.5], "middle_y": 1, "stretch": true
+    },
+    "variants": [
+      { "when": { "path": "/open", "equals": false }, "grid": { "top_gap": [9.2, 10.2] } },
+      { "when": { "path": "/construction", "equals": true }, "grid": { "top_gap": [9.2, 10.2] } }
+    ],
+    "marker": { "shape": "ellipse", "width": 8, "height": 8, "stroke": "#000000", "strokeWidth": 0.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "bjsubway-int": {
+    "name": "北京地铁换乘站",
+    "grid": {
+      "size": 9, "side": 5, "middle_side": 8, "top_step": 7.2, "bottom_step": 10,
+      "top_gap": [4, 6], "bottom_gap": [4, 7], "middle_y": 1, "stretch": true
+    },
+    "variants": [
+      { "when": { "path": "/outOfStation", "equals": true }, "grid": { "top_gap": [16.5, 18.5] } }
+    ],
+    "marker": { "shape": "ellipse", "width": 12, "height": 12, "stroke": "#000000", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "shmetro-basic": {
+    "name": "上海地铁普通站",
+    "grid": {
+      "size": 12.67, "side": 13.33, "middle_side": 13.33, "top_step": 6.67, "bottom_step": 12.67,
+      "top_gap": [10, 10], "bottom_gap": [5.83, 5.83], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 10, "height": 10, "stroke": "#393332", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "shmetro-osysi": {
+    "name": "上海出站换乘站",
+    "grid": {
+      "size": 12.67, "side": 13.33, "middle_side": 13.33, "top_step": 6.67, "bottom_step": 12.67,
+      "top_gap": [10, 10], "bottom_gap": [5.83, 5.83], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 12, "height": 12, "stroke": "#393332", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "hzmetro-basic": {
+    "name": "杭州地铁普通站",
+    "grid": {
+      "size": 18, "side": 4, "middle_side": 4, "top_step": 12, "bottom_step": 18,
+      "top_gap": [6.5, 6.5], "bottom_gap": [5.83, 5.83], "middle_y": 0, "stretch": true
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 6.5, "height": 6.5, "stroke": "$color", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "hzmetro-int": {
+    "name": "杭州地铁换乘站",
+    "grid": {
+      "size": 18, "side": 6, "middle_side": 6, "top_step": 12, "bottom_step": 18,
+      "top_gap": [8, 8], "bottom_gap": [8, 8], "middle_y": 0, "stretch": true
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 11, "height": 11, "stroke": "#393332", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "suzhourt-basic": {
+    "name": "苏州轨交普通站",
+    "grid": {
+      "size": 10, "side": 5, "middle_side": 5, "top_step": 5, "bottom_step": 10,
+      "top_gap": [5, 5], "bottom_gap": [3.5, 3.5], "middle_y": 5, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 5, "height": 5, "stroke": "$color", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "suzhourt-int": {
+    "name": "苏州轨交换乘站",
+    "grid": {
+      "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10,
+      "top_gap": [5, 5], "bottom_gap": [4, 4], "middle_y": 5, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "roundedRect", "width": 11, "height": 6, "stroke": "#616161", "strokeWidth": 1, "fill": "#ffffff", "radius": 3, "opacity": 1 }
+  },
+  "guangdong-intercity-rwy": {
+    "name": "广东城际车站",
+    "grid": {
+      "size": 13.13, "side": 13.33, "middle_side": 13.33, "top_step": 6.67, "bottom_step": 12.67,
+      "top_gap": [10, 10], "bottom_gap": [5.83, 5.83], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 10, "height": 10, "stroke": "#2559a8", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "gzmtr-basic": {
+    "name": "广州地铁普通站",
+    "grid": {
+      "size": 13.13, "side": 15, "middle_side": 15, "top_step": 6.56, "bottom_step": 13.13,
+      "top_gap": [10, 10], "bottom_gap": [10, 10], "middle_y": 0, "stretch": false
+    },
+    "variants": [
+      { "when": { "path": "/tram", "equals": true }, "grid": { "size": 7.29, "side": 11, "middle_side": 11, "top_step": 5.08, "bottom_step": 7.29, "top_gap": [8, 8], "bottom_gap": [8, 8], "middle_y": 0, "stretch": false } },
+      { "when": { "path": "/lineCode", "contains": "APM" }, "grid": { "size": 7.29, "top_step": 5.08, "bottom_step": 7.29 } }
+    ],
+    "marker": { "shape": "roundedRect", "width": 21.43, "height": 10.71, "stroke": "$color", "strokeWidth": 0.75, "fill": "#ffffff", "radius": 5.35, "opacity": 1 }
+  },
+  "foshan-metro-basic": {
+    "name": "佛山地铁普通站",
+    "grid": {
+      "size": 13.13, "side": 15, "middle_side": 15, "top_step": 6.56, "bottom_step": 13.13,
+      "top_gap": [10, 10], "bottom_gap": [10, 10], "middle_y": 0, "stretch": false
+    },
+    "variants": [
+      { "when": { "path": "/tram", "equals": true }, "grid": { "size": 7.29, "side": 11, "middle_side": 11, "top_step": 5.08, "bottom_step": 7.29, "top_gap": [8, 8], "bottom_gap": [8, 8], "middle_y": 0, "stretch": false } }
+    ],
+    "marker": { "shape": "roundedRect", "width": 21.43, "height": 10.71, "stroke": "$color", "strokeWidth": 0.75, "fill": "#ffffff", "radius": 5.35, "opacity": 1 }
+  },
+  "gzmtr-int": {
+    "name": "广州地铁换乘站",
+    "grid": {
+      "size": 13.13, "side": 25, "middle_side": 27.5, "top_step": 6.56, "bottom_step": 13.13,
+      "top_gap": [18, 19.8], "bottom_gap": [18, 19.8], "middle_y": 0, "stretch": false
+    },
+    "variants": [
+      { "when": { "path": "/tram", "equals": true }, "grid": { "size": 7.29, "side": 18, "middle_side": 19.8, "top_step": 5.08, "bottom_step": 7.29, "top_gap": [14, 15.4], "bottom_gap": [14, 15.4], "middle_y": 0, "stretch": false } }
+    ],
+    "marker": { "shape": "roundedRect", "width": 22, "height": 12, "stroke": "#393332", "strokeWidth": 1, "fill": "#ffffff", "radius": 6, "opacity": 1 }
+  },
+  "gzmtr-int-2024": {
+    "name": "广州地铁换乘站 (2024)",
+    "grid": {
+      "size": 13.13, "side": 15, "middle_side": 15, "top_step": 6.56, "bottom_step": 13.13,
+      "top_gap": [12, 12], "bottom_gap": [12, 12], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "roundedRect", "width": 22, "height": 12, "stroke": "#393332", "strokeWidth": 1, "fill": "#ffffff", "radius": 6, "opacity": 1 }
+  },
+  "chongqingrt-basic": {
+    "name": "重庆轨交普通站",
+    "grid": {
+      "size": 9, "side": 5, "middle_side": 5, "top_step": 5, "bottom_step": 10,
+      "top_gap": [3, 5], "bottom_gap": [3, 5], "middle_y": 2, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 5, "height": 5, "stroke": "$color", "strokeWidth": 0.8, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "chongqingrt-int": {
+    "name": "重庆轨交换乘站",
+    "grid": {
+      "size": 9, "side": 5, "middle_side": 10.654125, "top_step": 5, "bottom_step": 10,
+      "top_gap": [7, 9], "bottom_gap": [7, 9], "middle_y": 0, "stretch": false
+    },
+    "variants": [
+      { "when": { "path": "/textDistance/0", "equals": "far" }, "grid": { "side": 8.654125, "top_gap": [5, 7], "bottom_gap": [5, 7] } },
+      { "when": { "path": "/textDistance/1", "equals": "far" }, "grid": { "top_gap": [8.654125, 10.654125], "bottom_gap": [8.654125, 10.654125] } }
+    ],
+    "marker": { "shape": "roundedRect", "width": 17.30825, "height": 17.30825, "stroke": "#393332", "strokeWidth": 1, "fill": "#ffffff", "radius": 3, "opacity": 1 }
+  },
+  "chongqingrt-basic-2021": {
+    "name": "重庆轨交普通站 (2021)",
+    "grid": {
+      "size": 9, "side": 5, "middle_side": 5, "top_step": 5, "bottom_step": 10,
+      "top_gap": [3, 5], "bottom_gap": [3, 5], "middle_y": 2, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 6, "height": 6, "stroke": "$color", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "chongqingrt-int-2021": {
+    "name": "重庆轨交换乘站 (2021)",
+    "grid": {
+      "size": 9, "side": 8, "middle_side": 9, "top_step": 5, "bottom_step": 10,
+      "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 12, "height": 12, "stroke": "#393332", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "tokyo-metro-basic": {
+    "name": "东京地铁普通站",
+    "grid": {
+      "size": 10, "side": 7, "middle_side": 7, "top_step": 5, "bottom_step": 10,
+      "top_gap": [7, 9], "bottom_gap": [5, 7], "middle_y": 3, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "roundedRect", "width": 10, "height": 15, "stroke": "$color", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 2, "opacity": 1 }
+  },
+  "tokyo-metro-int": {
+    "name": "东京地铁换乘站",
+    "grid": {
+      "size": 10, "side": 12, "middle_side": 15, "top_step": 5, "bottom_step": 10,
+      "top_gap": [10, 12], "bottom_gap": [10, 12], "middle_y": 0, "stretch": false
+    },
+    "variants": [
+      { "when": { "path": "/importance", "equals": "middle" }, "grid": { "size": 15 } },
+      { "when": { "path": "/importance", "equals": "high" }, "grid": { "size": 20 } }
+    ],
+    "marker": { "shape": "roundedRect", "width": 20, "height": 16, "stroke": "#393332", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 3, "opacity": 1 }
+  },
+  "london-tube-int": {
+    "name": "伦敦地铁换乘站",
+    "textColor": "#003888",
+    "grid": {
+      "size": 10, "side": 9.15, "middle_side": 9.15, "top_step": 8.5, "bottom_step": 8.5,
+      "top_gap": [9.15, 9.15], "bottom_gap": [9.15, 9.15], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 12.5, "height": 12.5, "stroke": "#000000", "strokeWidth": 2.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "london-river-int": {
+    "name": "伦敦水上巴士换乘站",
+    "textColor": "#003888",
+    "grid": {
+      "size": 10, "side": 9.15, "middle_side": 9.15, "top_step": 8.5, "bottom_step": 8.5,
+      "top_gap": [9.15, 9.15], "bottom_gap": [9.15, 9.15], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 14.5, "height": 14.5, "stroke": "#003888", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "mtr": {
+    "name": "港铁车站",
+    "textColor": "#001f50",
+    "grid": {
+      "size": 10, "side": 8, "middle_side": 8, "top_step": 8.5, "bottom_step": 11,
+      "top_gap": [6, 6], "bottom_gap": [6, 6], "middle_y": 0, "stretch": false
+    },
+    "variants": [],
+    "marker": { "shape": "roundedRect", "width": 10, "height": 10, "stroke": "#001f50", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 5, "opacity": 1 }
+  },
+  "chengdurt-basic": {
+    "name": "成都地铁普通站",
+    "grid": { "size": 10, "side": 6, "middle_side": 6, "top_step": 5, "bottom_step": 10, "top_gap": [5, 6], "bottom_gap": [5, 6], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 7, "height": 7, "stroke": "$color", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "chengdurt-int": {
+    "name": "成都地铁换乘站",
+    "grid": { "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10, "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 11, "height": 11, "stroke": "#393332", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "wuhanrt-basic": {
+    "name": "武汉地铁普通站",
+    "grid": { "size": 10, "side": 6, "middle_side": 6, "top_step": 5, "bottom_step": 10, "top_gap": [5, 6], "bottom_gap": [5, 6], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 7, "height": 7, "stroke": "$color", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "wuhanrt-int": {
+    "name": "武汉地铁换乘站",
+    "grid": { "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10, "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 11, "height": 11, "stroke": "#393332", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "csmetro-basic": {
+    "name": "长沙地铁普通站",
+    "grid": { "size": 10, "side": 6, "middle_side": 6, "top_step": 5, "bottom_step": 10, "top_gap": [5, 6], "bottom_gap": [5, 6], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 7, "height": 7, "stroke": "$color", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "csmetro-int": {
+    "name": "长沙地铁换乘站",
+    "grid": { "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10, "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 11, "height": 11, "stroke": "#393332", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "kunmingrt-basic": {
+    "name": "昆明地铁普通站",
+    "grid": { "size": 10, "side": 6, "middle_side": 6, "top_step": 5, "bottom_step": 10, "top_gap": [5, 6], "bottom_gap": [5, 6], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 7, "height": 7, "stroke": "$color", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "kunmingrt-int": {
+    "name": "昆明地铁换乘站",
+    "grid": { "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10, "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 11, "height": 11, "stroke": "#393332", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "mrt-basic": {
+    "name": "新加坡地铁普通站",
+    "grid": { "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10, "top_gap": [6, 7], "bottom_gap": [6, 7], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "roundedRect", "width": 16, "height": 9, "stroke": "$color", "strokeWidth": 1, "fill": "#ffffff", "radius": 4.5, "opacity": 1 }
+  },
+  "mrt-int": {
+    "name": "新加坡地铁换乘站",
+    "grid": { "size": 10, "side": 10, "middle_side": 10, "top_step": 5, "bottom_step": 10, "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "roundedRect", "width": 20, "height": 10, "stroke": "#393332", "strokeWidth": 1, "fill": "#ffffff", "radius": 5, "opacity": 1 }
+  },
+  "osaka-metro": {
+    "name": "大阪地铁车站",
+    "grid": { "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10, "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "roundedRect", "width": 14, "height": 9, "stroke": "$color", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 3, "opacity": 1 }
+  },
+  "qingdao-metro-basic": {
+    "name": "青岛地铁车站",
+    "grid": { "size": 10, "side": 6, "middle_side": 6, "top_step": 5, "bottom_step": 10, "top_gap": [5, 6], "bottom_gap": [5, 6], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 7, "height": 7, "stroke": "$color", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "taipei-metro-basic": {
+    "name": "台北捷运普通站",
+    "grid": { "size": 10, "side": 6, "middle_side": 6, "top_step": 5, "bottom_step": 10, "top_gap": [5, 6], "bottom_gap": [5, 6], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 7, "height": 7, "stroke": "$color", "strokeWidth": 1.2, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "taipei-metro-int": {
+    "name": "台北捷运换乘站",
+    "grid": { "size": 10, "side": 8, "middle_side": 8, "top_step": 5, "bottom_step": 10, "top_gap": [7, 8], "bottom_gap": [7, 8], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 11, "height": 11, "stroke": "#393332", "strokeWidth": 1.5, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "taipei-light-rail": {
+    "name": "台北轻轨车站",
+    "grid": { "size": 9, "side": 5, "middle_side": 5, "top_step": 5, "bottom_step": 9, "top_gap": [4, 5], "bottom_gap": [4, 5], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 5, "height": 5, "stroke": "$color", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  },
+  "taipei-maokong-gondola": {
+    "name": "猫空缆车车站",
+    "grid": { "size": 9, "side": 5, "middle_side": 5, "top_step": 5, "bottom_step": 9, "top_gap": [4, 5], "bottom_gap": [4, 5], "middle_y": 0, "stretch": false },
+    "variants": [],
+    "marker": { "shape": "ellipse", "width": 6, "height": 6, "stroke": "$color", "strokeWidth": 1, "fill": "#ffffff", "radius": 0, "opacity": 1 }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "x2railx-aarcs-vm",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "@jitl/quickjs-singlefile-mjs-release-sync": "^0.32.0",
+    "quickjs-emscripten-core": "^0.32.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc",
+    "test": "node --test tests/*.test.mjs",
+    "benchmark": "npm run build && node tests/benchmark.mjs",
+    "pretest": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,33 @@
+[package]
+name = "x2railx"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only AND AGPL-3.0-only"
+description = "Local RMP JSON, AARC JSON and CSL map to RAILX converter"
+publish = false
+exclude = ["samples/private/**", "dist/**", "dist.next/**", "verification/generated/**"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+serde = {version="1", features=["derive"]}
+serde_json = { version = "1", features = ["float_roundtrip"] }
+crc32fast = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+roxmltree = "0.20"
+sha2 = "0.10"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = true
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

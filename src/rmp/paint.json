@@ -1,0 +1,205 @@
+{
+  "single-color": {
+    "baseWidth": 1,
+    "baseCap": "round"
+  },
+  "london-tube-terminal": {
+    "baseWidth": 1,
+    "baseCap": "round"
+  },
+  "lrt-single-color": {
+    "baseWidth": 0.4314,
+    "baseCap": "round"
+  },
+  "chongqingrt-line-badge": {
+    "baseWidth": 0.6,
+    "baseCap": "round"
+  },
+  "chongqingrt-loop": {
+    "baseWidth": 1.6,
+    "baseCap": "round"
+  },
+  "taipei-light-rail": {
+    "baseWidth": 0.56,
+    "baseCap": "round"
+  },
+  "taipei-maokong-gondola": {
+    "baseWidth": 0.56,
+    "baseCap": "round"
+  },
+  "bjsubway-dotted": {
+    "name": "北京地铁虚线",
+    "layers": [
+      {
+        "color": "$background",
+        "width": 0.68,
+        "cap": "butt"
+      },
+      {
+        "colorMode": "line",
+        "width": 1,
+        "cap": "butt",
+        "dash": "0.4 0.4"
+      }
+    ]
+  },
+  "london-DART": {
+    "name": "伦敦 DART 虚点线",
+    "layers": [
+      {
+        "color": "$background",
+        "width": 0.6,
+        "cap": "round",
+        "dash": "0.0002 1.2"
+      },
+      {
+        "colorMode": "line",
+        "width": 1,
+        "cap": "round"
+      }
+    ]
+  },
+  "china-railway": {
+    "name": "中国铁路",
+    "layers": [
+      {
+        "color": "$background",
+        "width": 0.934,
+        "cap": "butt",
+        "dash": "3.5 3.5"
+      },
+      {
+        "colorMode": "line",
+        "width": 1,
+        "cap": "round"
+      }
+    ],
+    "theme": [
+      "shanghai",
+      "jsr",
+      "#000000",
+      "#ffffff"
+    ]
+  },
+  "taipei-taiwan-railway": {
+    "name": "台湾铁路",
+    "layers": [
+      {
+        "color": "#ffffff",
+        "width": 0.34,
+        "cap": "butt",
+        "dash": "1.2 1.2"
+      },
+      {
+        "colorMode": "line",
+        "width": 0.66,
+        "cap": "butt"
+      }
+    ],
+    "theme": [
+      "taipei",
+      "railway",
+      "#767475",
+      "#ffffff"
+    ]
+  },
+  "shinkansen": {
+    "name": "新干线",
+    "layers": [
+      {
+        "color": "#ffffff",
+        "width": 0.65,
+        "cap": "butt",
+        "dash": "1.5 1.0"
+      },
+      {
+        "colorMode": "line",
+        "width": 0.95,
+        "cap": "butt"
+      },
+      {
+        "color": "#000000",
+        "width": 1,
+        "cap": "butt"
+      }
+    ],
+    "theme": [
+      "tokyo",
+      "shinkansen",
+      "#0077c0",
+      "#ffffff"
+    ]
+  },
+  "taipei-metro-out-of-station": {
+    "name": "台北站外换乘",
+    "layers": [
+      {
+        "color": "#767475",
+        "width": 0.6,
+        "cap": "butt",
+        "dash": "0.8 0.6"
+      }
+    ],
+    "theme": [
+      "taipei",
+      "out-of-station",
+      "#767475",
+      "#ffffff"
+    ]
+  },
+  "taipei-maokong-gondola-transfer": {
+    "name": "猫空缆车换乘",
+    "layers": [
+      {
+        "color": "#767475",
+        "width": 0.6,
+        "cap": "butt",
+        "dash": "0.8 0.6"
+      }
+    ],
+    "theme": [
+      "taipei",
+      "gondola-transfer",
+      "#767475",
+      "#ffffff"
+    ]
+  },
+  "gzmtr-virtual-int": {
+    "name": "广州虚拟换乘",
+    "layers": [
+      {
+        "color": "#565656",
+        "width": 0.6,
+        "cap": "butt",
+        "dash": "0.6 0.6"
+      }
+    ],
+    "theme": [
+      "rmp",
+      "gzmtr-virtual-int",
+      "#565656",
+      "#ffffff"
+    ]
+  },
+  "shmetro-virtual-int": {
+    "name": "上海虚拟换乘",
+    "layers": [
+      {
+        "color": "#ffffff",
+        "width": 0.866,
+        "cap": "round"
+      },
+      {
+        "color": "#000000",
+        "width": 1.4,
+        "cap": "round"
+      }
+    ],
+    "theme": [
+      "rmp",
+      "shmetro-virtual-int",
+      "#000000",
+      "#ffffff"
+    ]
+  }
+}
